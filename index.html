@@ -1,0 +1,68 @@
+``html
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarwan Scientific Calculator</title>
+<style>
+body{font-family:Arial; background:#111; color:white; text-align:center; padding:10px; margin:0;}
+h2{color:#ffcc00; margin:10px;}
+#screen{width:95%; height:60px; font-size:28px; text-align:right; padding:10px; border:none; border-radius:10px; background:#222; color:white; margin-bottom:10px;}
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+button{padding:16px 5px; font-size:16px; border:none; border-radius:10px; background:#333; color:white; font-weight:bold;}
+.orange{background:#ff9500;}
+.grey{background:#666;}
+.green{background:#0a7a42;}
+</style>
+</head>
+<body>
+<h2>🧮 SARWAN CALCULATOR</h2>
+<input type="text" id="screen" readonly placeholder="0">
+<div class="grid">
+<button class="grey" onclick="clr()">AC</button>
+<button class="grey" onclick="back()">⌫</button>
+<button onclick="add('(')">(</button>
+<button onclick="add(')')">)</button>
+<button onclick="add('sin(')">sin</button>
+<button onclick="add('cos(')">cos</button>
+<button onclick="add('tan(')">tan</button>
+<button onclick="add('/')">÷</button>
+<button onclick="add('log(')">log</button>
+<button onclick="add('ln(')">ln</button>
+<button onclick="add('√(')">√</button>
+<button onclick="add('*')">×</button>
+<button onclick="add('π')">π</button>
+<button onclick="add('e')">e</button>
+<button onclick="add('^')">x^y</button>
+<button onclick="add('-')">-</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('+')">+</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('%')">%</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="fact()">x!</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="add('00')">00</button>
+<button class="orange" onclick="calc()">=</button>
+</div>
+<br>
+<button class="green" onclick="add('**2')" style="width:95%; padding:14px;">x² (Square)</button>
+<p style="color:#aaa; font-size:12px;">Made by Sarwan - Nepalgunj</p>
+<script>
+let s = document.getElementById('screen');
+function add(v){ if(s.value=='0') s.value=''; s.value += v; }
+function clr(){ s.value=''; }
+function back(){ s.value = s.value.slice(0,-1); }
+function fact(){ let n = parseInt(s.value); if(isNaN(n)){ s.value='Error'; return; } let f=1; for(let i=1;i<=n;i++) f*=i; s.value=f; }
+function calc(){ try{ let exp = s.value; exp = exp.replace(/π/g,'Math.PI').replace(/e/g,'Math.E').replace(/√/g,'Math.sqrt').replace(/\^/g,'**').replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan').replace(/log/g,'Math.log10').replace(/ln/g,'Math.log').replace(/%/g,'/100'); let result = eval(exp); s.value = Math.round(result*100000000)/100000000; }catch(e){ s.value='Error'; } }
+</script>
+</body>
+</html>
+```
